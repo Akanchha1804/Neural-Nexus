@@ -5088,14 +5088,16 @@ ready&&$.jsxs(`div`,{className:`journey-hint`,children:[$.jsx(`span`,{children:`
 const NexusRoutes={home:null,about:'you','about-me':'you',you:'you',skills:'skills',projects:'projects',experience:'experience',certifications:'certificates',certificates:'certificates',github:'github',contact:'contact'};
 function readNexusRoute(){let parts=location.hash.slice(1).replace(/^\//,'').toLowerCase().split('/'),section=NexusRoutes[parts[0]]??null,detail=section==='projects'&&ProjectJourneyData.some(p=>p.id===parts[1])?parts[1]:null;return {section,detail}}
 function nexusHash(route){let part=route.section==='you'?'about':route.section==='certificates'?'certifications':route.section||'home';return '#'+part+(route.detail?'/'+route.detail:'')}
-function savedNexusTheme(){try{let t=localStorage.getItem('neural-nexus-theme');if(t==='dark'||t==='light')return t==='dark'}catch{}try{let t=sessionStorage.getItem('neural-nexus-theme');if(t==='dark'||t==='light')return t==='dark'}catch{}return history.state?.nexusTheme==='dark'}
-function persistNexusTheme(dark){let theme=dark?'dark':'light';try{localStorage.setItem('neural-nexus-theme',theme)}catch{}try{sessionStorage.setItem('neural-nexus-theme',theme)}catch{}try{history.replaceState({...history.state,nexusTheme:theme},'',location.href)}catch{}}
+function savedNexusTheme(){try{let t=localStorage.getItem('neural-nexus-theme-v2');if(t==='dark'||t==='light')return t==='dark'}catch{}try{let t=sessionStorage.getItem('neural-nexus-theme-v2');if(t==='dark'||t==='light')return t==='dark'}catch{}return history.state?.nexusThemeV2!=='light'}
+function persistNexusTheme(dark){let theme=dark?'dark':'light';try{localStorage.setItem('neural-nexus-theme-v2',theme)}catch{}try{sessionStorage.setItem('neural-nexus-theme-v2',theme)}catch{}try{history.replaceState({...history.state,nexusThemeV2:theme},'',location.href)}catch{}}
 function NeuralHome(){
-let[e]=v.useState(EN),[t,n]=v.useState(!0),r=e&&!t,[i,a]=v.useState(!1),[o,s]=v.useState(!0),[c,l]=v.useState(!0),[u,d]=v.useState(!0),[f,p]=v.useState(1),[m,h]=v.useState(!0),[g,_]=v.useState(.82),[y,b]=v.useState(!0),[x,S]=v.useState(!0),[C,w]=v.useState(!0),[T,E]=v.useState(!0),[D,O]=v.useState(0),[k,A]=v.useState(`you`);
-const [initialRoute]=v.useState(readNexusRoute),[section,setSection]=v.useState(initialRoute.section),[routeDetail,setRouteDetail]=v.useState(initialRoute.detail),[quick,setQuick]=v.useState(!!initialRoute.section),[controls,setControls]=v.useState(false),[dark,setDark]=v.useState(savedNexusTheme),[focus,setFocus]=v.useState(false),[help,setHelp]=v.useState(false),[entryAnchor,setEntryAnchor]=v.useState({x:`50%`,y:`45%`,dx:`0px`,dy:`0px`}),[journeyLeaving,setJourneyLeaving]=v.useState(false);let leaveTimer=v.useRef(null);v.useEffect(()=>()=>clearTimeout(leaveTimer.current),[]);
+const [dark,setDark]=v.useState(savedNexusTheme);
+let[e]=v.useState(EN),[t,n]=v.useState(()=>!dark||!e),r=e&&!t,[i,a]=v.useState(!1),[o,s]=v.useState(!0),[c,l]=v.useState(!0),[u,d]=v.useState(!0),[f,p]=v.useState(1),[m,h]=v.useState(!0),[g,_]=v.useState(.82),[y,b]=v.useState(!0),[x,S]=v.useState(!0),[C,w]=v.useState(!0),[T,E]=v.useState(!0),[D,O]=v.useState(0),[k,A]=v.useState(`you`);
+const [initialRoute]=v.useState(readNexusRoute),[section,setSection]=v.useState(initialRoute.section),[routeDetail,setRouteDetail]=v.useState(initialRoute.detail),[quick,setQuick]=v.useState(!!initialRoute.section),[controls,setControls]=v.useState(false),[focus,setFocus]=v.useState(false),[help,setHelp]=v.useState(false),[entryAnchor,setEntryAnchor]=v.useState({x:`50%`,y:`45%`,dx:`0px`,dy:`0px`}),[journeyLeaving,setJourneyLeaving]=v.useState(false);let leaveTimer=v.useRef(null);v.useEffect(()=>()=>clearTimeout(leaveTimer.current),[]);
 const routeRef=v.useRef(initialRoute),visualSection=v.useRef(initialRoute.section),darkRef=v.useRef(dark);
 darkRef.current=dark;
-v.useEffect(()=>{persistNexusTheme(dark)},[dark]);
+v.useEffect(()=>{persistNexusTheme(dark);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#211b19':'#f8f4ed')},[dark]);
+function chooseTheme(nextDark){if(nextDark!==dark){setDark(nextDark);n(!nextDark||!e)}}
 function enterRegion(id,fast=false){
 let stage=document.querySelector('.home-stage'),node=document.querySelector('[data-solar-id="'+id+'"]');
 if(!fast&&stage&&node){let a=stage.getBoundingClientRect(),b=node.getBoundingClientRect(),px=b.x+b.width/2-a.x,py=b.y+b.height/2-a.y;setEntryAnchor({x:px+'px',y:py+'px',dx:(a.width/2-px)+'px',dy:(a.height*.48-py)+'px'})}
@@ -5115,7 +5117,7 @@ leaveTimer.current=setTimeout(()=>{if(routeRef.current.section)return;visualSect
 }
 function navigateRoute(next){
 let hash=nexusHash(next);if(nexusHash(routeRef.current)===hash)return;
-try{history.pushState({nexus:true,nexusFrom:nexusHash(routeRef.current),nexusTheme:darkRef.current?'dark':'light'},'',hash)}catch{location.hash=hash}
+try{history.pushState({nexus:true,nexusFrom:nexusHash(routeRef.current),nexusThemeV2:darkRef.current?'dark':'light'},'',hash)}catch{location.hash=hash}
 applyRoute(next)
 }
 function openSection(id){navigateRoute({section:id==='home'?null:id,detail:null})}
@@ -5123,7 +5125,7 @@ function closeSection(){openSection('home')}
 function openProject(id){navigateRoute({section:'projects',detail:id})}
 function closeProject(){if(history.state?.nexusFrom==='#projects'){history.back();return}navigateRoute({section:'projects',detail:null})}
 v.useEffect(()=>{let norm=nexusHash(routeRef.current);
-try{history.replaceState({...history.state,nexus:true,nexusTheme:darkRef.current?'dark':'light'},'',norm)}catch{}
+try{history.replaceState({...history.state,nexus:true,nexusThemeV2:darkRef.current?'dark':'light'},'',norm)}catch{}
 let sync=()=>applyRoute(readNexusRoute()),key=ev=>{if(ev.key==='Escape'){if(routeRef.current.detail)closeProject();else if(routeRef.current.section)closeSection();else {setControls(false);setHelp(false);A('you')}}};
 window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);window.addEventListener('keydown',key);
 return()=>{window.removeEventListener('popstate',sync);window.removeEventListener('hashchange',sync);window.removeEventListener('keydown',key)}
@@ -5134,7 +5136,7 @@ return $.jsxs(`div`,{className:`nexus-shell`,"data-dark":dark,children:[
 $.jsxs(`aside`,{className:`nexus-sidebar`,children:[
 $.jsxs(`button`,{className:`nexus-brand`,"aria-label":`Neural Nexus home`,onClick:()=>openSection(`home`),children:[$.jsx(`span`,{className:`brain-logo`,children:$.jsx(HomeIcon,{id:`brain`,size:52})}),$.jsx(`strong`,{children:`NEURAL`}),$.jsx(`span`,{children:`NEXUS`})]}),
 $.jsx(`nav`,{"aria-label":`Portfolio sections`,className:`nexus-nav`,children:navItems.map(item=>$.jsxs(`button`,{className:`nav-option `+((section??`home`)===item.id?`nav-active`:``),"aria-current":(section??`home`)===item.id?`page`:undefined,onClick:()=>openSection(item.id),children:[$.jsx(HomeIcon,{id:item.id}),$.jsx(`span`,{children:item.label})]},item.id))}),
-$.jsxs(`div`,{className:`theme-switch`,role:`group`,"aria-label":`Color theme`,children:[$.jsx(`button`,{className:!dark?`theme-on`:``,"aria-label":`Light theme`,"aria-pressed":!dark,onClick:()=>setDark(false),children:$.jsx(HomeIcon,{id:`sun`,size:18})}),$.jsx(`button`,{className:dark?`theme-on`:``,"aria-label":`Dark theme`,"aria-pressed":dark,onClick:()=>setDark(true),children:$.jsx(HomeIcon,{id:`moon`,size:18})})]})
+$.jsxs(`div`,{className:`theme-switch`,role:`group`,"aria-label":`Color theme`,children:[$.jsx(`button`,{className:!dark?`theme-on`:``,"aria-label":`Light theme`,"aria-pressed":!dark,onClick:()=>chooseTheme(false),children:$.jsx(HomeIcon,{id:`sun`,size:18})}),$.jsx(`button`,{className:dark?`theme-on`:``,"aria-label":`Dark theme`,"aria-pressed":dark,onClick:()=>chooseTheme(true),children:$.jsx(HomeIcon,{id:`moon`,size:18})})]})
 ]}),
 $.jsxs(`main`,{className:`nexus-home `+(focus?`focus-view`:``)+(journeyLeaving?` journey-returning`:``),"data-photo":t&&c,"data-section":section??`home`,"data-immersive":!!section,style:{"--project-origin-x":entryAnchor.x,"--project-origin-y":entryAnchor.y,"--project-dx":entryAnchor.dx,"--project-dy":entryAnchor.dy},children:[
 $.jsxs(`div`,{className:`home-intro`,children:[$.jsx(`p`,{className:`home-eyebrow`,children:`WELCOME TO MY NEURAL NEXUS`}),$.jsx(`h1`,{children:`Hi, I'm Akanchha Singh.`}),$.jsx(`p`,{className:`home-subtitle`,children:`I turn ideas into intelligent, impactful solutions.`})]}),
