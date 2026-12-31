@@ -264,3 +264,31 @@
 }
 @media(max-width:370px){.nexus-sidebar{padding-inline:7px}.nav-option{font-size:10px}.journey-thumb{width:48px;height:58px}.journey-project-card{gap:7px}.journey-card-arrow{width:23px;height:23px}.journey-card-copy>span:last-child{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.nexus-home .home-stage,.nexus-home[data-immersive=true]:not(.journey-returning) .home-stage,.nexus-home[data-immersive=true].journey-returning .home-stage{transition:none;transform:none}.projects-journey,.projects-journey.quick-journey,.projects-journey.journey-leaving,.journey-header,.journey-portal,.journey-project-card,.journey-project-detail,.region-content{animation:none!important}}
+
+/* Actual PrognosAI demonstration screenshots, scoped to the project detail. */
+.prognos-detail-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+.prognos-project-art{object-fit:cover;object-position:center top;background:#141b29}
+.prognos-gallery{min-width:0}
+.prognos-gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5px}
+.prognos-kicker{font-size:10px;letter-spacing:.1em;color:#8b5c34;font-weight:650;margin:0 0 5px}
+.prognos-gallery h3{margin:0;font-size:clamp(17px,2vw,23px);font-weight:600}
+.prognos-count{font-size:12px;font-weight:600;color:#6c4d35;background:#f7e9d7;border:1px solid #d6b898;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.prognos-disclaimer{font-size:12px;line-height:1.55;color:#6e5b50;margin:8px 0 12px}
+.prognos-feature{margin:0;overflow:hidden;border-radius:14px;background:#15202b;box-shadow:0 5px 15px #5a3a2725;border:1px solid #c5aa87}
+.prognos-feature>a{display:block;background:#141b29;line-height:0}
+.prognos-feature>a>img{display:block;width:100%;aspect-ratio:2.17;object-fit:contain;background:#141b29}
+.prognos-feature figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#fff7e9;color:#423329;flex-wrap:wrap}
+.prognos-feature figcaption>div:first-child{flex:1;min-width:160px}
+.prognos-feature figcaption strong{font-size:14px;font-weight:650}
+.prognos-feature figcaption p{font-size:12px;line-height:1.45;margin:4px 0 0;color:#6e5748}
+.prognos-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.prognos-controls button,.prognos-controls a{min-height:44px;min-width:44px;display:inline-grid;place-items:center;padding:7px 10px;border:1px solid #b48b61;border-radius:10px;background:#fff1da;color:#704b2a;font:inherit;font-size:12px;font-weight:600;text-decoration:none}
+.prognos-controls button{font-size:20px;cursor:pointer}
+.prognos-controls button:hover,.prognos-controls a:hover{background:#f5dfbd}
+.prognos-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.prognos-thumbnail{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0;text-align:left;background:#fff9ed;color:#4c3728;border:1px solid #cfb79a;border-radius:10px;padding:5px;cursor:pointer;min-height:44px}
+.prognos-thumbnail[aria-pressed=true]{border:2px solid #a7713b;box-shadow:0 0 0 1px #e6bd8c;background:#f9e7cd;padding:4px}
+.prognos-thumbnail img{width:100%;aspect-ratio:2.17;object-fit:contain;background:#141b29;display:block;border-radius:6px}
+.prognos-thumbnail span{font-size:11px;line-height:1.35;font-weight:600;padding:0 3px 3px;overflow-wrap:anywhere}
+.prognos-gallery button:focus-visible,.prognos-gallery a:focus-visible{outline:3px solid #986132;outline-offset:2px}
+@media(max-width:480px){.prognos-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}.prognos-feature figcaption{padding:10px}.prognos-controls{width:100%}.prognos-controls a{flex:1}.prognos-thumbnail span{font-size:11px}}

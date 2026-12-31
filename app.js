@@ -4838,7 +4838,35 @@ const ProjectJourneyData=[
 {id:`customer`,title:`Customer Intelligence Platform`,category:`DATA ANALYTICS / ML`,summary:`Interactive customer analytics using Python and Streamlit.`,description:`A customer intelligence project combining data analysis, feature engineering, and interactive visualization to explore customer behavior.`,tags:[`Python`,`Streamlit`,`Pandas`,`Scikit-learn`],highlights:[`Interactive customer analytics dashboard`,`Data preparation and feature engineering`,`Visual exploration of customer data`],github:`https://github.com/Akanchha1804/Customer-Intelligence-Platform`},
 {id:`luxe`,title:`LuxeTravel`,category:`AI / FRONTEND WEB`,summary:`AI-powered trip planner website built in JavaScript.`,description:`A browser-based travel planner exploring AI-assisted trip planning through a JavaScript interface.`,tags:[`JavaScript`,`HTML`,`CSS`,`GitHub Pages`],highlights:[`Interactive travel planning experience`,`AI-powered itinerary concept`,`Static website deployment`],demo:`https://akanchha1804.github.io/LuxeTravel/`,github:`https://github.com/Akanchha1804/LuxeTravel`}
 ];
+const PrognosScreens=[
+{file:`fleet-overview.png`,title:`Fleet health overview`,caption:`Fleet-level remaining useful life (RUL), health categories and maintenance prioritization.`},
+{file:`model-performance.png`,title:`Model performance`,caption:`XGBoost training benchmarks and evaluated model predictions, with error and drift-monitoring panels.`},
+{file:`engine-rul-history.jpg`,title:`Engine RUL history`,caption:`An individual engine's predicted remaining life, status and warning/critical thresholds.`},
+{file:`sensor-analysis.png`,title:`Sensor analysis`,caption:`Sensor degradation trends and timestamped prediction logs for engine-level investigation.`},
+{file:`batch-prediction.png`,title:`Batch prediction setup`,caption:`Select a C-MAPSS dataset and demonstration engines at different life stages for batch inference.`},
+{file:`simulation-result.png`,title:`Simulation result`,caption:`Example selected-engine simulation output with a predicted RUL and health status.`}
+];
+function PrognosGallery(){
+ const [active,setActive]=v.useState(0);
+ const shot=PrognosScreens[active];
+ const url=`./assets/prognosai/`+shot.file;
+ const move=step=>setActive(n=>(n+step+PrognosScreens.length)%PrognosScreens.length);
+ return $.jsxs(`section`,{className:`prognos-gallery`,"aria-label":`PrognosAI dashboard screenshots`,children:[
+  $.jsxs(`div`,{className:`prognos-gallery-heading`,children:[
+   $.jsxs(`div`,{children:[$.jsx(`p`,{className:`prognos-kicker`,children:`PROJECT DEMONSTRATION`}),$.jsx(`h3`,{children:`Inside PrognosAI`})]}),
+   $.jsx(`span`,{className:`prognos-count`,"aria-live":`polite`,children:`${active+1} / ${PrognosScreens.length}`})
+  ]}),
+  $.jsx(`p`,{className:`prognos-disclaimer`,children:`Actual project dashboard screenshots. These are recorded demonstration views, not live engine data or independent evidence of production accuracy.`}),
+  $.jsxs(`figure`,{className:`prognos-feature`,children:[
+   $.jsx(`a`,{href:url,target:`_blank`,rel:`noreferrer`,"aria-label":`Open full-size `+shot.title+` screenshot (new tab)`,children:$.jsx(`img`,{src:url,alt:`PrognosAI — `+shot.title,decoding:`async`})}),
+   $.jsxs(`figcaption`,{children:[$.jsxs(`div`,{children:[$.jsx(`strong`,{children:shot.title}),$.jsx(`p`,{children:shot.caption})]}),$.jsxs(`div`,{className:`prognos-controls`,children:[$.jsx(`button`,{type:`button`,onClick:()=>move(-1),"aria-label":`Previous screenshot`,children:`←`}),$.jsx(`button`,{type:`button`,onClick:()=>move(1),"aria-label":`Next screenshot`,children:`→`}),$.jsx(`a`,{href:url,target:`_blank`,rel:`noreferrer`,children:`Full size ↗`})]})]})
+  ]}),
+  $.jsx(`div`,{className:`prognos-thumbnails`,"aria-label":`Choose dashboard screenshot`,children:PrognosScreens.map((item,i)=>$.jsxs(`button`,{type:`button`,className:`prognos-thumbnail`,"aria-pressed":active===i,onClick:()=>setActive(i),"aria-label":`Show `+item.title,children:[$.jsx(`img`,{src:`./assets/prognosai/`+item.file,alt:``,loading:`lazy`,decoding:`async`}),$.jsx(`span`,{children:item.title})]},item.file))})
+ ]})
+}
 function ProjectArtwork({id,large=false}){
+ if(id===`prognos`)return $.jsx(`img`,{className:`project-art prognos-project-art`,src:`./assets/prognosai/fleet-overview.png`,alt:`PrognosAI fleet health dashboard`,loading:`lazy`,decoding:`async`});
+
 const prefix=`art-`+id+(large?`-large`:`-small`);
 let content=[];
 if(id===`retail`){let shades=[`#ba7f46`,`#7b9995`,`#9e6244`,`#d0b17b`,`#a8aaa0`,`#8e826c`];content=[$.jsx(`rect`,{width:160,height:112,fill:`#3a3731`}),[0,1,2].map(row=>$.jsxs(`g`,{children:[...Array.from({length:7},(_,j)=>{let x=6+j*22,y=9+row*34+((row+j)%3)*2,w=15+(j%3)*2,h=23-(j%3)*2;return $.jsxs(`g`,{children:[$.jsx(`rect`,{x,y,width:w,height:h,rx:2,fill:shades[(j+row*2)%shades.length]}),$.jsx(`rect`,{x:x+2,y:y+3,width:w-4,height:4,fill:`#e9d6ae`,opacity:.72}),$.jsx(`path`,{d:`M${x+3},${y+14} h${w-6}`,stroke:`#f5ead6`,opacity:.5}),$.jsx(`rect`,{x:x-1,y:y-1,width:w+2,height:h+2,rx:1,stroke:j%2?`#77d7b6`:`#73b6dd`,strokeWidth:.8,fill:`none`,opacity:.98})]},j)}),$.jsx(`rect`,{x:0,y:33+row*34,width:160,height:4,fill:`#b6a58a`})]},row))]}
@@ -4973,7 +5001,7 @@ ready&&$.jsx(`div`,{className:`journey-card-grid expanded-project-list `+(panel&
 ready&&panel&&$.jsxs(`article`,{className:`journey-project-detail `+(detailLeaving?`detail-leaving`:``),"aria-label":panel.title,children:[
 $.jsxs(`div`,{className:`detail-top`,children:[$.jsx(`button`,{className:`detail-back`,onClick:backDetail,children:`← All projects`}),$.jsx(`span`,{className:`detail-category`,children:panel.category})]}),
 $.jsx(`h2`,{children:panel.title}),$.jsx(`p`,{className:`detail-summary`,children:panel.description}),
-$.jsxs(`div`,{className:`detail-grid`,children:[$.jsxs(`div`,{className:`detail-visual`,children:[$.jsx(ProjectArtwork,{id:panel.id,large:true}),$.jsx(`small`,{children:`Project illustration`})]}),$.jsxs(`div`,{className:`detail-info`,children:[$.jsx(`h3`,{children:`Tech Stack`}),$.jsx(`div`,{className:`detail-tags`,children:panel.tags.map(tag=>$.jsx(`span`,{children:tag},tag))}),$.jsx(`h3`,{children:`Key Highlights`}),$.jsx(`ul`,{children:panel.highlights.map(text=>$.jsx(`li`,{children:text},text))})]})]}),
+$.jsxs(`div`,{className:`detail-grid`+(panel.id===`prognos`?` prognos-detail-grid`:``),children:[panel.id===`prognos`?$.jsx(PrognosGallery,{}):$.jsxs(`div`,{className:`detail-visual`,children:[$.jsx(ProjectArtwork,{id:panel.id,large:true}),$.jsx(`small`,{children:`Project illustration`})]}),$.jsxs(`div`,{className:`detail-info`,children:[$.jsx(`h3`,{children:`Tech Stack`}),$.jsx(`div`,{className:`detail-tags`,children:panel.tags.map(tag=>$.jsx(`span`,{children:tag},tag))}),$.jsx(`h3`,{children:`Key Highlights`}),$.jsx(`ul`,{children:panel.highlights.map(text=>$.jsx(`li`,{children:text},text))})]})]}),
 panel.id===`retail`&&$.jsx(RetailSample,{}),
 !panel.demo&&panel.github&&$.jsx(`p`,{className:`detail-note`,children:`No verified public live demo. Use the repository setup instructions to run it locally.`}),
 $.jsxs(`div`,{className:`detail-actions`,children:[panel.demo?$.jsx(`a`,{href:panel.demo,target:`_blank`,rel:`noreferrer`,className:`detail-primary`,children:panel.id===`retail`?`↗ Camera demo`:`↗ Live demo`}):panel.github?$.jsx(`a`,{href:panel.github+`#readme`,target:`_blank`,rel:`noreferrer`,className:`detail-primary`,children:`↗ Local setup / README`}):$.jsx(`span`,{className:`detail-unavailable`,children:`Public demo not available`}),panel.github?$.jsxs(`a`,{href:panel.github,target:`_blank`,rel:`noreferrer`,className:`detail-secondary`,children:[$.jsx(pM,{id:`github`}),`GitHub`]}):$.jsx(`span`,{className:`detail-unavailable`,children:`Public repository not confirmed`})]})
