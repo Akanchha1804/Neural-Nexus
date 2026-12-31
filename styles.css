@@ -300,3 +300,7 @@
 /* Actual ISL translator screenshots and Swagger documentation. */
 .isl-gallery .prognos-feature>a>img,.isl-gallery .prognos-thumbnail img{aspect-ratio:31/20;background:#141b29}
 .isl-project-art{object-fit:cover;object-position:center 42%;background:#141b29}
+
+/* Actual Customer Intelligence dashboard screenshots. */
+.customer-gallery .prognos-feature>a>img,.customer-gallery .prognos-thumbnail img{aspect-ratio:1363/936;background:#fff}
+.customer-project-art{object-fit:cover;object-position:center 24%;background:#fff}
