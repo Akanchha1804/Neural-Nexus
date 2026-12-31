@@ -292,3 +292,7 @@
 .prognos-thumbnail span{font-size:11px;line-height:1.35;font-weight:600;padding:0 3px 3px;overflow-wrap:anywhere}
 .prognos-gallery button:focus-visible,.prognos-gallery a:focus-visible{outline:3px solid #986132;outline-offset:2px}
 @media(max-width:480px){.prognos-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}.prognos-feature figcaption{padding:10px}.prognos-controls{width:100%}.prognos-controls a{flex:1}.prognos-thumbnail span{font-size:11px}}
+
+/* Epicuria’s actual interface captures have a taller desktop aspect ratio. */
+.epicuria-gallery .prognos-feature>a>img,.epicuria-gallery .prognos-thumbnail img{aspect-ratio:1348/926;background:#110f0d}
+.epicuria-project-art{object-fit:cover;object-position:center 72%;background:#110f0d}

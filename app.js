@@ -4846,25 +4846,29 @@ const PrognosScreens=[
 {file:`batch-prediction.png`,title:`Batch prediction setup`,caption:`Select a C-MAPSS dataset and demonstration engines at different life stages for batch inference.`},
 {file:`simulation-result.png`,title:`Simulation result`,caption:`Example selected-engine simulation output with a predicted RUL and health status.`}
 ];
-function PrognosGallery(){
- const [active,setActive]=v.useState(0);
- const shot=PrognosScreens[active];
- const url=`./assets/prognosai/`+shot.file;
- const move=step=>setActive(n=>(n+step+PrognosScreens.length)%PrognosScreens.length);
- return $.jsxs(`section`,{className:`prognos-gallery`,"aria-label":`PrognosAI dashboard screenshots`,children:[
+const EpicuriaScreens=[{"file":"home.jpg","title":"Landing page","caption":"Epicuria's dining concept, rotating hero imagery and navigation."},{"file":"experience.jpg","title":"Experience overview","caption":"Homepage cards connect the menu, Taste Board, occasions and reservations."},{"file":"menu.jpg","title":"Menu discovery","caption":"Search and browse dishes by cuisine and dietary preference."},{"file":"taste-board.jpg","title":"Taste Board","caption":"Italian and vegetarian filters combine to show seven matching dishes."},{"file":"customization.jpg","title":"Ingredient customization","caption":"Guests can request omitted ingredients and add kitchen notes before adding a dish."},{"file":"cart.jpg","title":"Shopping cart","caption":"A sample pizza retains the requested ingredient exclusion and item subtotal."},{"file":"occasions.jpg","title":"Festive menus","caption":"Curated menus for celebrations such as Diwali, Holi, Eid and Navratri."},{"file":"reservations.jpg","title":"Reservation request","caption":"An unsubmitted form for contact details, visit date, time and seating preferences."}];
+function ProjectScreenshotGallery({screens,base,name,disclaimer,chooseLabel,extraClass='',initial=0}){
+ const [active,setActive]=v.useState(initial);
+ const shot=screens[active];
+ const url=base+shot.file;
+ const move=step=>setActive(n=>(n+step+screens.length)%screens.length);
+ return $.jsxs(`section`,{className:`prognos-gallery `+extraClass,"aria-label":name+` screenshots`,children:[
   $.jsxs(`div`,{className:`prognos-gallery-heading`,children:[
-   $.jsxs(`div`,{children:[$.jsx(`p`,{className:`prognos-kicker`,children:`PROJECT DEMONSTRATION`}),$.jsx(`h3`,{children:`Inside PrognosAI`})]}),
-   $.jsx(`span`,{className:`prognos-count`,"aria-live":`polite`,children:`${active+1} / ${PrognosScreens.length}`})
+   $.jsxs(`div`,{children:[$.jsx(`p`,{className:`prognos-kicker`,children:`PROJECT DEMONSTRATION`}),$.jsx(`h3`,{children:`Inside `+name})]}),
+   $.jsx(`span`,{className:`prognos-count`,"aria-live":`polite`,children:`${active+1} / ${screens.length}`})
   ]}),
-  $.jsx(`p`,{className:`prognos-disclaimer`,children:`Actual project dashboard screenshots. These are recorded demonstration views, not live engine data or independent evidence of production accuracy.`}),
+  $.jsx(`p`,{className:`prognos-disclaimer`,children:disclaimer}),
   $.jsxs(`figure`,{className:`prognos-feature`,children:[
-   $.jsx(`a`,{href:url,target:`_blank`,rel:`noreferrer`,"aria-label":`Open full-size `+shot.title+` screenshot (new tab)`,children:$.jsx(`img`,{src:url,alt:`PrognosAI — `+shot.title,decoding:`async`})}),
+   $.jsx(`a`,{href:url,target:`_blank`,rel:`noreferrer`,"aria-label":`Open full-size `+shot.title+` screenshot (new tab)`,children:$.jsx(`img`,{src:url,alt:name+` — `+shot.title,decoding:`async`})}),
    $.jsxs(`figcaption`,{children:[$.jsxs(`div`,{children:[$.jsx(`strong`,{children:shot.title}),$.jsx(`p`,{children:shot.caption})]}),$.jsxs(`div`,{className:`prognos-controls`,children:[$.jsx(`button`,{type:`button`,onClick:()=>move(-1),"aria-label":`Previous screenshot`,children:`←`}),$.jsx(`button`,{type:`button`,onClick:()=>move(1),"aria-label":`Next screenshot`,children:`→`}),$.jsx(`a`,{href:url,target:`_blank`,rel:`noreferrer`,children:`Full size ↗`})]})]})
   ]}),
-  $.jsx(`div`,{className:`prognos-thumbnails`,"aria-label":`Choose dashboard screenshot`,children:PrognosScreens.map((item,i)=>$.jsxs(`button`,{type:`button`,className:`prognos-thumbnail`,"aria-pressed":active===i,onClick:()=>setActive(i),"aria-label":`Show `+item.title,children:[$.jsx(`img`,{src:`./assets/prognosai/`+item.file,alt:``,loading:`lazy`,decoding:`async`}),$.jsx(`span`,{children:item.title})]},item.file))})
+  $.jsx(`div`,{className:`prognos-thumbnails`,"aria-label":chooseLabel,children:screens.map((item,i)=>$.jsxs(`button`,{type:`button`,className:`prognos-thumbnail`,"aria-pressed":active===i,onClick:()=>setActive(i),"aria-label":`Show `+item.title,children:[$.jsx(`img`,{src:base+item.file,alt:``,loading:`lazy`,decoding:`async`}),$.jsx(`span`,{children:item.title})]},item.file))})
  ]})
 }
+function PrognosGallery(){return $.jsx(ProjectScreenshotGallery,{key:'prognos',screens:PrognosScreens,base:'./assets/prognosai/',name:'PrognosAI',disclaimer:'Actual project dashboard screenshots. These are recorded demonstration views, not live engine data or independent evidence of production accuracy.',chooseLabel:'Choose dashboard screenshot'})}
+function EpicuriaGallery(){return $.jsx(ProjectScreenshotGallery,{key:'epicuria',screens:EpicuriaScreens,base:'./assets/epicuria/',name:'Epicuria',disclaimer:'Actual screenshots from the public Epicuria demo. The example cart and unsubmitted reservation form illustrate the interface, not real customer orders or bookings.',chooseLabel:'Choose Epicuria screenshot',extraClass:'epicuria-gallery',initial:3})}
 function ProjectArtwork({id,large=false}){
+ if(id===`epicuria`)return $.jsx(`img`,{className:`project-art epicuria-project-art`,src:`./assets/epicuria/taste-board.jpg`,alt:`Epicuria Taste Board filtered dish catalogue`,loading:`lazy`,decoding:`async`});
  if(id===`prognos`)return $.jsx(`img`,{className:`project-art prognos-project-art`,src:`./assets/prognosai/fleet-overview.png`,alt:`PrognosAI fleet health dashboard`,loading:`lazy`,decoding:`async`});
 
 const prefix=`art-`+id+(large?`-large`:`-small`);
@@ -5001,7 +5005,7 @@ ready&&$.jsx(`div`,{className:`journey-card-grid expanded-project-list `+(panel&
 ready&&panel&&$.jsxs(`article`,{className:`journey-project-detail `+(detailLeaving?`detail-leaving`:``),"aria-label":panel.title,children:[
 $.jsxs(`div`,{className:`detail-top`,children:[$.jsx(`button`,{className:`detail-back`,onClick:backDetail,children:`← All projects`}),$.jsx(`span`,{className:`detail-category`,children:panel.category})]}),
 $.jsx(`h2`,{children:panel.title}),$.jsx(`p`,{className:`detail-summary`,children:panel.description}),
-$.jsxs(`div`,{className:`detail-grid`+(panel.id===`prognos`?` prognos-detail-grid`:``),children:[panel.id===`prognos`?$.jsx(PrognosGallery,{}):$.jsxs(`div`,{className:`detail-visual`,children:[$.jsx(ProjectArtwork,{id:panel.id,large:true}),$.jsx(`small`,{children:`Project illustration`})]}),$.jsxs(`div`,{className:`detail-info`,children:[$.jsx(`h3`,{children:`Tech Stack`}),$.jsx(`div`,{className:`detail-tags`,children:panel.tags.map(tag=>$.jsx(`span`,{children:tag},tag))}),$.jsx(`h3`,{children:`Key Highlights`}),$.jsx(`ul`,{children:panel.highlights.map(text=>$.jsx(`li`,{children:text},text))})]})]}),
+$.jsxs(`div`,{className:`detail-grid`+([`prognos`,`epicuria`].includes(panel.id)?` prognos-detail-grid`:``),children:[panel.id===`prognos`?$.jsx(PrognosGallery,{}):panel.id===`epicuria`?$.jsx(EpicuriaGallery,{}):$.jsxs(`div`,{className:`detail-visual`,children:[$.jsx(ProjectArtwork,{id:panel.id,large:true}),$.jsx(`small`,{children:`Project illustration`})]}),$.jsxs(`div`,{className:`detail-info`,children:[$.jsx(`h3`,{children:`Tech Stack`}),$.jsx(`div`,{className:`detail-tags`,children:panel.tags.map(tag=>$.jsx(`span`,{children:tag},tag))}),$.jsx(`h3`,{children:`Key Highlights`}),$.jsx(`ul`,{children:panel.highlights.map(text=>$.jsx(`li`,{children:text},text))})]})]}),
 panel.id===`retail`&&$.jsx(RetailSample,{}),
 !panel.demo&&panel.github&&$.jsx(`p`,{className:`detail-note`,children:`No verified public live demo. Use the repository setup instructions to run it locally.`}),
 $.jsxs(`div`,{className:`detail-actions`,children:[panel.demo?$.jsx(`a`,{href:panel.demo,target:`_blank`,rel:`noreferrer`,className:`detail-primary`,children:panel.id===`retail`?`↗ Camera demo`:`↗ Live demo`}):panel.github?$.jsx(`a`,{href:panel.github+`#readme`,target:`_blank`,rel:`noreferrer`,className:`detail-primary`,children:`↗ Local setup / README`}):$.jsx(`span`,{className:`detail-unavailable`,children:`Public demo not available`}),panel.github?$.jsxs(`a`,{href:panel.github,target:`_blank`,rel:`noreferrer`,className:`detail-secondary`,children:[$.jsx(pM,{id:`github`}),`GitHub`]}):$.jsx(`span`,{className:`detail-unavailable`,children:`Public repository not confirmed`})]})
