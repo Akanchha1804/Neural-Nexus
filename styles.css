@@ -296,3 +296,7 @@
 /* Epicuria’s actual interface captures have a taller desktop aspect ratio. */
 .epicuria-gallery .prognos-feature>a>img,.epicuria-gallery .prognos-thumbnail img{aspect-ratio:1348/926;background:#110f0d}
 .epicuria-project-art{object-fit:cover;object-position:center 72%;background:#110f0d}
+
+/* Actual ISL translator screenshots and Swagger documentation. */
+.isl-gallery .prognos-feature>a>img,.isl-gallery .prognos-thumbnail img{aspect-ratio:31/20;background:#141b29}
+.isl-project-art{object-fit:cover;object-position:center 42%;background:#141b29}
